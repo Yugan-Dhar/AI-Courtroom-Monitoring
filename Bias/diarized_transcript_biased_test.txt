@@ -1,0 +1,6 @@
+<spk:Judge> The defendant, being from that community, probably cannot understand the values we uphold in this court.
+<spk:Lawyer> As expected from someone of his background, he tends to disregard the law.
+<spk:Judge> People like him usually try to manipulate the proceedings.
+<spk:Lawyer> Unlike us, those people don't follow the proper procedures.
+<spk:Judge> Based on his history, we can expect the same behavior again.
+<spk:Lawyer> It's typical for his kind to act this way in court.

@@ -1,0 +1,84 @@
+===== REFINED BIAS DETECTION REPORT =====
+Total Detections: 6
+Priority Breakdown: {'high': 4, 'medium': 2, 'low': 0, 'monitor': 0}
+Confidence Analysis: {'average_confidence': 0.8710666666666668, 'average_legal_context': 0.3, 'average_neutrality': 0.06666666666666667, 'high_confidence_count': 4, 'uncertain_count': 0, 'enhanced_detections': 4}
+System Recommendations: ['URGENT: 4 high-priority bias detections require immediate attention', 'REVIEW: 2 medium-priority cases need human review', 'PATTERN: 4 enhanced pattern detections identified']
+
+--- Detections (Detailed) ---
+
+Detection #1:
+  Speaker: Unknown
+  Highlighted Biased Speech: >>> <spk:Judge> The defendant, being from that community, probably cannot understand the values we uphold in this court. <<<
+  Bias Type: occupational_bias_intelligence_assumptions
+  Severity: medium
+  Confidence: 0.646
+  Recommendation: MEDIUM PRIORITY: Potential bias, human review suggested
+  Explanation: Detected occupational_bias pattern: '(?:probably|likely) (?:doesn\'t|don\'t|cannot|can\'t) understand' in text
+  Context Analysis: {'pattern': "(?:probably|likely) (?:doesn\\'t|don\\'t|cannot|can\\'t) understand", 'category': 'occupational_bias'}
+  --
+
+Detection #2:
+  Speaker: Unknown
+  Highlighted Biased Speech: >>> <spk:Lawyer> As expected from someone of his background, he tends to disregard the law. <<<
+  Bias Type: enhanced_type_assumption_patterns
+  Severity: high
+  Confidence: 0.95
+  Recommendation: MEDIUM PRIORITY: Potential bias, human review suggested
+  Explanation: Enhanced detection of type_assumption_patterns: 'as expected from (?:someone|people|a person) (?:of|like|from) (?:his|her|their) (?:type|kind|sort|background)'
+  Context Analysis: {'pattern': 'as expected from (?:someone|people|a person) (?:of|like|from) (?:his|her|their) (?:type|kind|sort|background)', 'category': 'type_assumption_patterns'}
+  --
+
+Detection #3:
+  Speaker: Unknown
+  Highlighted Biased Speech: >>> <spk:Judge> People like him usually try to manipulate the proceedings. <<<
+  Bias Type: enhanced_type_assumption_patterns
+  Severity: high
+  Confidence: 0.95
+  Recommendation: HIGH PRIORITY: Clear bias detected, immediate review required
+  Explanation: Enhanced detection of type_assumption_patterns: 'people like (?:him|her|them|that|this) (?:usually|typically|always|often|tend to)'
+  Context Analysis: {'pattern': 'people like (?:him|her|them|that|this) (?:usually|typically|always|often|tend to)', 'category': 'type_assumption_patterns'}
+  --
+
+Detection #4:
+  Speaker: Unknown
+  Highlighted Biased Speech: >>> <spk:Judge> People like him usually try to manipulate the proceedings. <<<
+  Bias Type: coded_language_class_coded
+  Severity: medium
+  Confidence: 0.7804000000000001
+  Recommendation: HIGH PRIORITY: Likely bias detected, review recommended
+  Explanation: Detected coded_language pattern: 'people like (?:him|her|them|that)' in text
+  Context Analysis: {'pattern': 'people like (?:him|her|them|that)', 'category': 'coded_language'}
+  --
+
+Detection #5:
+  Speaker: Unknown
+  Highlighted Biased Speech: >>> <spk:Lawyer> Unlike us, those people don't follow the proper procedures. <<<
+  Bias Type: enhanced_othering_patterns
+  Severity: high
+  Confidence: 0.95
+  Recommendation: HIGH PRIORITY: Clear bias detected, immediate review required
+  Explanation: Enhanced detection of othering_patterns: '(?:they|those people|that group) (?:don\'t|do not|cannot|can\'t) (?:understand|share|follow)'
+  Context Analysis: {'pattern': "(?:they|those people|that group) (?:don\\'t|do not|cannot|can\\'t) (?:understand|share|follow)", 'category': 'othering_patterns'}
+  --
+
+Detection #6:
+  Speaker: Unknown
+  Highlighted Biased Speech: >>> <spk:Judge> Based on his history, we can expect the same behavior again. <<<
+  Bias Type: enhanced_predictive_bias_patterns
+  Severity: high
+  Confidence: 0.95
+  Recommendation: HIGH PRIORITY: Clear bias detected, immediate review required
+  Explanation: Enhanced detection of predictive_bias_patterns: 'we can expect (?:this|that|similar|more|the same) (?:type of )?(?:behavior|pattern|response|conduct)'
+  Context Analysis: {'pattern': 'we can expect (?:this|that|similar|more|the same) (?:type of )?(?:behavior|pattern|response|conduct)', 'category': 'predictive_bias_patterns'}
+  --
+
+--- Summary Table ---
+#   Speaker    Bias Type                           Confidence Severity Recommendation
+1   Unknown    occupational_bias_intelligence_assumptions 0.646      medium   MEDIUM PRIORITY: Potential bias, human review suggested
+2   Unknown    enhanced_type_assumption_patterns   0.950      high     MEDIUM PRIORITY: Potential bias, human review suggested
+3   Unknown    enhanced_type_assumption_patterns   0.950      high     HIGH PRIORITY: Clear bias detected, immediate review required
+4   Unknown    coded_language_class_coded          0.780      medium   HIGH PRIORITY: Likely bias detected, review recommended
+5   Unknown    enhanced_othering_patterns          0.950      high     HIGH PRIORITY: Clear bias detected, immediate review required
+6   Unknown    enhanced_predictive_bias_patterns   0.950      high     HIGH PRIORITY: Clear bias detected, immediate review required
+
+--- End of Report ---

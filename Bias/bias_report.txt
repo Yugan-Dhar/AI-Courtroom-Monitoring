@@ -1,0 +1,12 @@
+===== REFINED BIAS DETECTION REPORT =====
+Total Detections: 0
+Priority Breakdown: {'high': 0, 'medium': 0, 'low': 0, 'monitor': 0}
+Confidence Analysis: {'average_confidence': 0.0, 'average_legal_context': 0.0, 'average_neutrality': 0.0, 'high_confidence_count': 0, 'uncertain_count': 0}
+System Recommendations: ['CLEAR: No bias detected - proceedings appear neutral and professional']
+
+--- Detections (Detailed) ---
+
+--- Summary Table ---
+#   Speaker    Bias Type                           Confidence Severity Recommendation
+
+--- End of Report ---
