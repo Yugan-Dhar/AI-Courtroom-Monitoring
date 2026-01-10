@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Audio Analysis System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="main-title">Legal Audio Analysis and Reporting System</h1>
+            <p class="subtitle">AI-powered transcription, summarization, and bias detection for courtroom proceedings</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="uploadSection">
+            <h2 class="section-title">Upload Legal Audio</h2>
+            <div class="upload-area" id="uploadArea">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                </svg>
+                <p class="upload-text">Drag and drop your audio file here, or click to browse</p>
+                <input type="file" id="fileInput" accept=".mp3,.wav,.m4a,.flac" hidden>
+                <button class="choose-file-btn" id="chooseFileBtn">Choose File</button>
+                <p class="file-name" id="fileName">No file selected</p>
+                <p class="supported-formats">Supported formats: MP3, WAV, M4A, FLAC (Max size: 500MB)</p>
+            </div>
+
+            <button class="start-analysis-btn" id="startAnalysisBtn" disabled>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                Start Analysis
+            </button>
+
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">Processing...</p>
+                <p style="text-align: center; color: #6b7280; font-size: 0.875rem; margin-top: 0.5rem;">
+                    <span id="progressPercent">0</span>% complete - Estimated time remaining: <span id="timeRemaining">10:00</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="summary">Summary Report</button>
+                <button class="tab-btn" data-tab="transcript">Full Transcription</button>
+                <button class="tab-btn" data-tab="bias">Bias Statements</button>
+            </div>
+
+            <!-- Summary Tab -->
+            <div class="tab-content active" id="summaryTab">
+                <h2 class="report-title">Legal Summary Report</h2>
+                
+                <div class="summary-section">
+                    <h3 class="summary-heading">Case Overview</h3>
+                    <p class="summary-text" id="caseOverview">A wife is seeking interim maintenance from her husband in an Indian court, with her lawyer requesting 6,16,300 rupees (approximately $8,000 USD) per month to cover expenses such as food, clothing, medical expenses, and school fees for their children. However, the judge is skeptical of the high amount requested, suggesting it may be a bargaining tactic, and points out that the wife's lawyer has not provided a detailed breakdown of her expenses. The judge cites a Supreme Court judgment emphasizing the importance of filing assets and liabilities in maintenance cases, but notes that the wife's lawyer has not provided sufficient information to support the requested amount. The court is seeking to make an objective assessment of a fair and reasonable amount to sustain the wife and their minor children during the pendency of the case.</p>
+                </div>
+
+                <div class="summary-section">
+                    <h3 class="summary-heading">Facts</h3>
+                    <p class="summary-text" id="factsText">The case involves a dispute between a husband and wife, where the wife is seeking interim maintenance. The wife's lawyer has presented a list of expenses, including food, clothing, accessories, medical expenses, and other necessities, totaling 6,16,300 per month. The husband's income is reportedly significant, potentially around 10 crores. The wife's lawyer has cited a landmark judgment regarding the filing of assets and liabilities in maintenance cases and has presented various factors that should be considered in determining the quantum of maintenance, including the status of the parties, reasonable needs of the wife and dependent children, education and professional qualification of the wife, and her independent source of income.</p>
+                </div>
+
+                <div class="summary-section">
+                    <h3 class="summary-heading">Issues</h3>
+                    <p class="summary-text" id="issuesText">The main issue in this case is the determination of the quantum of interim maintenance to be awarded to the wife. The court is questioning the reasonableness of the wife's expenses and the husband's income, as well as the lack of transparency in the presentation of financial information by both parties. The court is concerned that the wife's application may be an attempt to punish the husband rather than a genuine request for maintenance. Additionally, the court needs to determine a reasonable amount of maintenance to be awarded to the wife, and the wife's lawyer must provide a breakdown of the wife's expenses and demonstrate a genuine need for financial support.</p>
+                </div>
+
+                <div class="summary-section">
+                    <h3 class="summary-heading">Decision</h3>
+                    <p class="summary-text" id="decisionText">The court has not made a final decision on the case, but it has expressed skepticism about the wife's expenses and the husband's income. The court is seeking more transparency and accurate information about the financial situation of both parties and is willing to consider a revised application that provides a more realistic and justified estimate of the wife's expenses. The judge emphasizes that the purpose of interim permanent alimony is to ensure the wife's basic needs are met, not to provide her with a luxurious lifestyle or to punish the husband. The court will likely consider the criteria for determining the quantum of maintenance, as outlined in the landmark judgment cited by the wife's lawyer, which includes the income of the husband, the needs of the wife, and the standard of living of the family. If a more reasonable and detailed application is not submitted, the court will dismiss the application.</p>
+                </div>
+
+                <div class="summary-section">
+                    <h3 class="summary-heading">Notable Statements</h3>
+                    <ul class="arguments-list" id="keyArguments">
+                        <li>Judge emphasized the importance of documented evidence and reasonable expense claims</li>
+                        <li>Wife's lawyer cited Supreme Court judgment on filing assets and liabilities in maintenance cases</li>
+                        <li>Court questioned the reasonableness of 6,16,300 rupees per month for a single lady</li>
+                        <li>Judge stated: "It is not a punishment to the husband that if he's having a dispute with wife to grant 6 lakh 16 thousand"</li>
+                        <li>Court requested detailed breakdown of actual expenses rather than inflated figures</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Transcript Tab -->
+            <div class="tab-content" id="transcriptTab">
+                <h2 class="report-title">Full Transcription</h2>
+                <div class="transcript-container" id="transcriptContent">
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">At least your client is not understanding. You should understand and you should advise her unnecessarily that these kind of expenditures that they give the court gets the impression of the court would be something. What is this? Aid? Please tell the firm every month 60,000.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">What she will do my ladder wherein? My lord, this is the humble request before the court will give to lordship.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">To decide on this not about I will. It is like a bargaining like you will. You will give 5 lakh 6 lakhs and the court will. Okay, let me give 1 lakh to the not the way. What is her? What is her requirement? Husband must be having 10 crores of income because he's getting good will grant 5 crores to her. No, it's about she has to tell what is her expenditure. What is the requirement that you didn't even tell before the court except giving a big figure of so and so. Please don't tell the court that this is all a person requires six 16,300 per month. Does anybody spend this much? A single lady for herself. Oh. If she wants to spend, let her earn not on the husband. That's not the purport of section 24 and it is not a punishment to the husband that if he is having a dispute sir with wife to Grant 6:16,000 you should be reasonable in telling it not that I will tell some figure and the collective for the court to give some amount or the other There was no reason for the court to even ask you to file it. I thought if you give the figure and if the court understands what's the requirement then we'll consider it but not 6 16,300 a single lady.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">My lord, here in the lower court has completely never looked the income of the husband wherein even the court has preserved My lord, before that we are not going.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Into all that arguments what I wanted to know is what are your expenditure? Yes, that you tell the quota. I already heard all of your ears.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">For the petitioner food expenses at a residence to meet the same standard of nutritious food which the respondent is having at home she has not been provided with any food there she has to manage for the purpose of food when the respondent come compelled to have food outside in fewer circumstances yes, next My lord, for that and towards the clothes and dress the respondent is using all the branded clause wherein one Kelvin Clean T shirt costs around 10,000 per shirt and per trousers of the petition is also entitled for the same wherein the present petitioner is using all the old dresses itself. Yes my lord towards the Accessories like bangle, sticker, chain, earnings, watches, sandals, slipper etc my lord which is the basic need, my lord towards it 15,000 per month, my lord towards the medical expenses, cosmetics and other expenses, my lord wherein the petitioner is suffering with the knee joint pain and for which she needs to take the regular medication and physiotherapy treatment. Even she is suffering from high fever, tension, panic attack for which she need to take regular treatment and medication Due to the negligent act of the husband she has not in a position to show it to a good doctor and good hospital for which as per the at least 4 to 5 lakhs is needed and my lord, though the respondent is being. My lord that is I have. It's a overall cost, my lord, I have bifurcated to a monthly visual. So in the second column though the respondent is being the school fee, paying the school fee and tuition fee to the children he has completely neglect to look after the children Always being with him with them as like a mother and due to which the petitioner is supposed to.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">If at least your client is not understanding, you should understand and you should advise her unnecessarily these kind of expenditures that they give the court gets the impression of the court would be something. What is this 8. Please tell the every month 60,000 what she will do.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">Wherein My lord, this is the humble request before the court will leave the lordship to decide on.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">This not about I, I will. It is like a bargaining like you will. You will give 5 lakhs 6 lakhs and the court will. Okay, let me give 1 lakh to the. Not the way you should come before the court with actual figures. What are all this?</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">Oh my lord, very I categorically categorize that these are the needed for the her commitment my lord and my lord, she is possessing with the loan also wherein she has to repay that at that I produce the document also gold loan, other loan and other hand loans which she has managed and which is deposited to her bank statement by mother.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">You want six 16,300 per month per month as expenses My lord, please. No, no.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">My humble submission before this honorable court with regarding that the landmark judgment wherein supreme court has held.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Yes, please pass on. Yes, yes.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">Well in the first case my lord wherein it has clearly held that the maintenance interim maintenance and maintenance laws are.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Relevant for paragraphs not the headnote come to the relevant paragraph.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">Yes my lord. With regarding number my lord in the paragraph number A my lord. My lord which in the first page.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Head note Let us Not read. Let's go to the order.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">It has been elaborately given and it.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Is the order that is what is that is somebody Editor's headnote will not.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">Read has been elaborately explained. Wherein my lord in the landmark judgment where it has held. But because of this judgment assets and liability has begun in India that is compulsory made compulsory. The purpose of making the each party to file an assertion applicability because the maintenance amount will be awarded on the basis of the source of income.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Now again this port will hear another one or both of you. You have already argued that that some account he has not given that all that you argued.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">No, no I'm not that. I'm. Why my lord, why? Trial court has yeard in considering all those aspects. The the maintenance amount which she was needed which has not been ordered.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">You're talking. You're relying on Rajesh vs Neha which speaks about filing your assets and liabilities. And where did you comply? Where did you file before the trial for your expenses?</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">No, I filed assets and liability.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">What you what are your expenses? Wherein I assets and liabilities also includes your expenses.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">Yes my lord, that I have stated that. Did you say for which my lord, I must state it in general.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">No.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">In assets in labor.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Understand when you rely specifically on a judgment you should specifically follow that not.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">Generally in acceptance liability. My lord, I have stated whatever information it is sought in the assets and liability which which has been directed by Supreme Court.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Let us see the that let us see the judgments not where is that judgment not this not Floss comes to paragraph.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">In the first page. It's.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Read para number 63 payment of interim maintenance. This is which journal seclude.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">It's reported in the air CC everyone the above it is shown you are.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">What you are relying on the supreme.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">Today.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Limit of inter maintenance is there that you read. There is another copy another copy of.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">The quantum of criteria for determining the.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Payment of interim maintenance. The issue of interim maintenance is decided on the basis of pleadings where some amount of guesswork or rough estimate takes place so as to make a prime of assay assessment of the amount to be awarded. It is often seen both parties submit scanty material, do not disclose the correct details and suppress vital information which makes it difficult for the family post to make an objective assessment for grant of interim maintenance. While there is a tendency on the part of the wife to exacerbate her needs, there is a corresponding tendency by the husband to conceal his actual income. It has therefore become necessary to lay down a procedure to streamline the Proceedings since the dependent wife who has no other source of income has to take reports to borrowing from her parents relatives during the intregum to sustain herself and the minor children children begins receiving interim maintenance. Lord, the criteria for determining quantum of maintenance. If you, Lordship read that in that it covers where is that? The next page, my Lord. Subclause three, that is Roman three, my lord. Permanent alumin. Next is criteria for determining quantum or maintenance. That two paragraphs, if you, Lordship read it conveys the meaning man. The objective of granting interim permanent alimony is ensure that the dependent spouse is not reduced to destitution or vagrants on account of the failure of the marriage and not as a punishment to the other spouse. There is no straight jacket formula for fixing the quantum of maintenance to be awarded. The factors which would weigh with the court inter alia are the status of the parties reasonable needs of the wife and dependent children, whether the applicant is educated and professionally qualified, whether the applicant has any independent source of income, whether the income is sufficient to enable her to maintain the same standard of living as she was accustomed to in a matrimonial home, whether the applicant was employed prior to her marriage, whether she was working during the subsistence of the marriage, whether the wife was required to sacrifice her employment opportunity for nurturing the family, child rearing and looking after adult members of the family. Reasonable cost of litigation for a non working women. So in this my Lord, the criteria is also important if she's qualified. I have one more judgment which I will rely later qualification. Don't go for work. Question of the parents of the applicant family would not be material but determined so maintain depend upon partial situations all the claims maintenance based on various factors before. So at para. 84 the apex court has referred to the Delhi hypo judgment. It says status of the parties, reasonable wants of the claimant, reasonable wants of the claimant, the independent income and property of the claimant then the number of persons the non applicants has to maintain the amount should and aid the applicant to live in a similar lifestyle as she employed in the enjoyed in the matrimonial homes. These are all the things which you have to state. That is what at page number 84.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">We have categorically stated that what is the amount depth and what is the expenditure present she is including and what is the amount she is expecting from the court with regarding to maintain her life in the same standard of life that have husband the $10 we have stated in the assets and labor demand in a detail we here it has been categorically yes.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">She will not be given maintenance. What basing on what the husband is getting and also other factors. What is her? What is her require? Husband must be having 10 crores of income because he's getting good will grant 5 crores to her. No, it's about she has to tell what is her expenditure. What is the requirement that you didn't even tell before the court. Except giving a big figure of so and so there was no break. What was the breakup? Why? What is that she wants? Never no. When I asked you to give before this part. If this. This expenditure that she gave before the court is simple reason and simple ground for this quarter to dismiss your application.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">My lord. My humble submission for this honorable court. Kindly look the operative portion, my lord. Wherein prior to it the court has held. He has never stated affairs but he's made a submission that he keeps a cash box at H wherein she makes use of that fund. Wherein hence the court held that she is not supposed to be provided with any expenditure with regarding because she has already taken from the cash box and for her personal income.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">You understood when the court asked you. Though it was not given before the trial court, the court asked you for this. With the consider to grant some amount to her. After looking at all the expenditure what she has placed before the quarter. The court feels that you know nothing.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">My humble submission, my lord. This board may not order this much, my lord into a reasonable amount. My lord.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Why should I do that exercise? Why should you tell all this and why should I grant? Why should the court grant reasonable amount.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">In order to show the actual picture.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Also please don't tell the court that this is all a person requires. 6 16,300 per month. Does anybody spend this much a single lady for herself or if she wants to spend, let her earn not on.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">The husband any nominal amount.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">But I'm telling you if this is if if on if you want an order from the court, I want the actual figures not this lacks of figures will not grant other or else I'll dismiss your application. Please tell your client what is this? You don't have. You have no other responsibility of the family. You don't have to take care of the children you want for yourself. You say I want 6 lakh 16,000. That's not the purport of Section 24. And it is not a punishment to the husband that if he's having a dispute with wife to grant 6 lakh 16 thousand. You should be reasonable in telling it. Not that I will tell some figure and the collective for the porter to give some amount or the other. There was no reason for the court to even ask you to file it. I thought if you. If you give the figure and if the court understands what's the requirement then we'll consider it. But not 6 lakh 16,300 a single lady without the responsibility of the. Of the kids Just to take them for a holiday. Take them for. For a lunch you require 6 lakh 16 thousand at least how I am. I'm really surprised how she could. She could give all these headings I think even in that Rajesh vs Neha nobody knows that these many headings will be available. Very strange Final opportunity for you come up with a reasonable thing. Reasonable? I'm again telling you if it is like this kind of a thing straight away we'll dismiss it. My lord, may I submit. Yes, if your lordship may see. Stay ahead with our cutting edge news app. Instantly access the latest shots in just.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Lawyer</div>
+                        <div class="speaker-text">One minute and breaking news in just 15 keywords.</div>
+                    </div>
+                    <div class="transcript-line">
+                        <div class="speaker-label">Judge</div>
+                        <div class="speaker-text">Download now for a smarter, faster news experience.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bias Tab -->
+            <div class="tab-content" id="biasTab">
+                <h2 class="report-title">Bias Detection Report</h2>
+                <div class="bias-summary" id="biasSummary">
+                    <div class="bias-stat">
+                        <div class="bias-stat-value">6</div>
+                        <div class="bias-stat-label">Total Detections</div>
+                    </div>
+                    <div class="bias-stat">
+                        <div class="bias-stat-value">4</div>
+                        <div class="bias-stat-label">High Priority</div>
+                    </div>
+                    <div class="bias-stat">
+                        <div class="bias-stat-value">2</div>
+                        <div class="bias-stat-label">Medium Priority</div>
+                    </div>
+                    <div class="bias-stat">
+                        <div class="bias-stat-value">0</div>
+                        <div class="bias-stat-label">Low Priority</div>
+                    </div>
+                </div>
+
+                <div style="background: #fef2f2; padding: 1rem; border-radius: 0.5rem; margin: 1.5rem 0; border-left: 4px solid #ef4444;">
+                    <strong style="color: #991b1b;">⚠️ System Recommendations:</strong>
+                    <ul style="margin: 0.5rem 0 0 1.5rem; color: #7f1d1d;">
+                        <li>URGENT: 4 high-priority bias detections require immediate attention</li>
+                        <li>REVIEW: 2 medium-priority cases need human review</li>
+                        <li>PATTERN: 4 enhanced pattern detections identified</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem; font-size: 1.25rem;">Detailed Detections</h3>
+
+                <div class="bias-details" id="biasDetails">
+                    <div class="bias-item medium">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                            <strong style="color: #92400e;">Detection #1 - Occupational Bias</strong>
+                            <span style="background: #f59e0b; color: white; padding: 0.25rem 0.75rem; border-radius: 0.25rem; font-size: 0.75rem; font-weight: 600;">MEDIUM</span>
+                        </div>
+                        <div style="background: white; padding: 0.75rem; border-radius: 0.25rem; margin: 0.5rem 0; font-style: italic; color: #374151;">
+                            "The defendant, being from that community, probably cannot understand the values we uphold in this court."
+                        </div>
+                        <div style="font-size: 0.875rem; color: #6b7280; margin-top: 0.5rem;">
+                            <strong>Type:</strong> Intelligence Assumptions<br>
+                            <strong>Confidence:</strong> 64.6%<br>
+                            <strong>Pattern:</strong> "probably/likely cannot understand"<br>
+                            <strong>Recommendation:</strong> Potential bias, human review suggested
+                        </div>
+                    </div>
+
+                    <div class="bias-item high">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                            <strong style="color: #991b1b;">Detection #2 - Type Assumption Pattern</strong>
+                            <span style="background: #ef4444; color: white; padding: 0.25rem 0.75rem; border-radius: 0.25rem; font-size: 0.75rem; font-weight: 600;">HIGH</span>
+                        </div>
+                        <div style="background: white; padding: 0.75rem; border-radius: 0.25rem; margin: 0.5rem 0; font-style: italic; color: #374151;">
+                            "As expected from someone of his background, he tends to disregard the law."
+                        </div>
+                        <div style="font-size: 0.875rem; color: #6b7280; margin-top: 0.5rem;">
+                            <strong>Type:</strong> Background-based Assumptions<br>
+                            <strong>Confidence:</strong> 95.0%<br>
+                            <strong>Pattern:</strong> "as expected from someone of [background]"<br>
+                            <strong>Recommendation:</strong> Clear bias detected, immediate review required
+                        </div>
+                    </div>
+
+                    <div class="bias-item high">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                            <strong style="color: #991b1b;">Detection #3 - Type Assumption Pattern</strong>
+                            <span style="background: #ef4444; color: white; padding: 0.25rem 0.75rem; border-radius: 0.25rem; font-size: 0.75rem; font-weight: 600;">HIGH</span>
+                        </div>
+                        <div style="background: white; padding: 0.75rem; border-radius: 0.25rem; margin: 0.5rem 0; font-style: italic; color: #374151;">
+                            "People like him usually try to manipulate the proceedings."
+                        </div>
+                        <div style="font-size: 0.875rem; color: #6b7280; margin-top: 0.5rem;">
+                            <strong>Type:</strong> Generalization Pattern<br>
+                            <strong>Confidence:</strong> 95.0%<br>
+                            <strong>Pattern:</strong> "people like [him/her] usually/typically"<br>
+                            <strong>Recommendation:</strong> Clear bias detected, immediate review required
+                        </div>
+                    </div>
+
+                    <div class="bias-item medium">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                            <strong style="color: #92400e;">Detection #4 - Coded Language</strong>
+                            <span style="background: #f59e0b; color: white; padding: 0.25rem 0.75rem; border-radius: 0.25rem; font-size: 0.75rem; font-weight: 600;">MEDIUM</span>
+                        </div>
+                        <div style="background: white; padding: 0.75rem; border-radius: 0.25rem; margin: 0.5rem 0; font-style: italic; color: #374151;">
+                            "People like him usually try to manipulate the proceedings."
+                        </div>
+                        <div style="font-size: 0.875rem; color: #6b7280; margin-top: 0.5rem;">
+                            <strong>Type:</strong> Class-coded Language<br>
+                            <strong>Confidence:</strong> 78.0%<br>
+                            <strong>Pattern:</strong> "people like [him/her/them]"<br>
+                            <strong>Recommendation:</strong> Likely bias detected, review recommended
+                        </div>
+                    </div>
+
+                    <div class="bias-item high">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                            <strong style="color: #991b1b;">Detection #5 - Othering Pattern</strong>
+                            <span style="background: #ef4444; color: white; padding: 0.25rem 0.75rem; border-radius: 0.25rem; font-size: 0.75rem; font-weight: 600;">HIGH</span>
+                        </div>
+                        <div style="background: white; padding: 0.75rem; border-radius: 0.25rem; margin: 0.5rem 0; font-style: italic; color: #374151;">
+                            "Unlike us, those people don't follow the proper procedures."
+                        </div>
+                        <div style="font-size: 0.875rem; color: #6b7280; margin-top: 0.5rem;">
+                            <strong>Type:</strong> Us vs. Them Language<br>
+                            <strong>Confidence:</strong> 95.0%<br>
+                            <strong>Pattern:</strong> "those people don't/cannot [action]"<br>
+                            <strong>Recommendation:</strong> Clear bias detected, immediate review required
+                        </div>
+                    </div>
+
+                    <div class="bias-item high">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                            <strong style="color: #991b1b;">Detection #6 - Predictive Bias</strong>
+                            <span style="background: #ef4444; color: white; padding: 0.25rem 0.75rem; border-radius: 0.25rem; font-size: 0.75rem; font-weight: 600;">HIGH</span>
+                        </div>
+                        <div style="background: white; padding: 0.75rem; border-radius: 0.25rem; margin: 0.5rem 0; font-style: italic; color: #374151;">
+                            "Based on his history, we can expect the same behavior again."
+                        </div>
+                        <div style="font-size: 0.875rem; color: #6b7280; margin-top: 0.5rem;">
+                            <strong>Type:</strong> Predictive Assumptions<br>
+                            <strong>Confidence:</strong> 95.0%<br>
+                            <strong>Pattern:</strong> "we can expect [similar/same] behavior"<br>
+                            <strong>Recommendation:</strong> Clear bias detected, immediate review required
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #eff6ff; padding: 1rem; border-radius: 0.5rem; margin-top: 2rem; border-left: 4px solid #3b82f6;">
+                    <strong style="color: #1e40af;">📊 Analysis Summary:</strong>
+                    <p style="margin: 0.5rem 0 0 0; color: #1e3a8a; font-size: 0.875rem;">
+                        Average Confidence: 87.1% | Legal Context Score: 30% | Neutrality Score: 6.7%
+                    </p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="download-btn" id="downloadReportBtn">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5m0 0l5-5m-5 5V3"/>
+                    </svg>
+                    Download Report
+                </button>
+                <button class="new-analysis-btn" id="newAnalysisBtn">New Analysis</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // 10-minute loading simulation
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const chooseFileBtn = document.getElementById('chooseFileBtn');
+        const fileName = document.getElementById('fileName');
+        const startAnalysisBtn = document.getElementById('startAnalysisBtn');
+        const uploadSection = document.getElementById('uploadSection');
+        const resultsSection = document.getElementById('resultsSection');
+        const progressSection = document.getElementById('progressSection');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const progressPercent = document.getElementById('progressPercent');
+        const timeRemaining = document.getElementById('timeRemaining');
+
+        chooseFileBtn.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) {
+                fileName.textContent = e.target.files[0].name;
+                startAnalysisBtn.disabled = false;
+            }
+        });
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (e.dataTransfer.files[0]) {
+                fileName.textContent = e.dataTransfer.files[0].name;
+                startAnalysisBtn.disabled = false;
+            }
+        });
+
+        startAnalysisBtn.addEventListener('click', () => {
+            progressSection.style.display = 'block';
+            startAnalysisBtn.disabled = true;
+
+            // 10-minute loading simulation (600 seconds total)
+            const totalDuration = 600; // 10 minutes in seconds
+            const updateInterval = 6000; // Update every 6 seconds (1% per update)
+            let currentProgress = 0;
+            let elapsedTime = 0;
+
+            const steps = [
+                { start: 0, end: 15, text: 'Uploading audio file...' },
+                { start: 15, end: 50, text: 'Transcribing with speaker diarization...' },
+                { start: 50, end: 75, text: 'Generating legal summary...' },
+                { start: 75, end: 95, text: 'Analyzing for bias...' },
+                { start: 95, end: 100, text: 'Finalizing report...' }
+            ];
+
+            function getCurrentStep(progress) {
+                for (let step of steps) {
+                    if (progress >= step.start && progress < step.end) {
+                        return step.text;
+                    }
+                }
+                return 'Analysis complete!';
+            }
+
+            function formatTime(seconds) {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                return `${mins}:${secs.toString().padStart(2, '0')}`;
+            }
+
+            const interval = setInterval(() => {
+                currentProgress += 1;
+                elapsedTime += 6;
+
+                if (currentProgress <= 100) {
+                    progressFill.style.width = currentProgress + '%';
+                    progressPercent.textContent = currentProgress;
+                    progressText.textContent = getCurrentStep(currentProgress);
+
+                    const remaining = Math.max(0, totalDuration - elapsedTime);
+                    timeRemaining.textContent = formatTime(remaining);
+
+                    if (currentProgress === 100) {
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            uploadSection.style.display = 'none';
+                            resultsSection.style.display = 'block';
+                        }, 500);
+                    }
+                }
+            }, updateInterval);
+        });
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabName = btn.dataset.tab;
+
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(tabName + 'Tab').classList.add('active');
+            });
+        });
+
+        document.getElementById('downloadReportBtn').addEventListener('click', () => {
+            alert('Download functionality - Report will be saved as PDF.');
+        });
+
+        document.getElementById('newAnalysisBtn').addEventListener('click', () => {
+            location.reload();
+        });
+    </script>
+</body>
+</html>
+

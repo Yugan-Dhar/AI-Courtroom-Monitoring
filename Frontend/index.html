@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Audio Analysis and Reporting System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="main-title">Legal Audio Analysis and Reporting System</h1>
+            <p class="subtitle">AI-powered transcription, summarization, and bias detection for courtroom proceedings</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="uploadSection">
+            <h2 class="section-title">Upload Legal Audio</h2>
+            <div class="upload-area" id="uploadArea">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                </svg>
+                <p class="upload-text">Drag and drop your audio file here, or click to browse</p>
+                <input type="file" id="fileInput" accept=".mp3,.wav,.m4a,.flac" hidden>
+                <button class="choose-file-btn" id="chooseFileBtn">Choose File</button>
+                <p class="file-name" id="fileName">No file selected</p>
+                <p class="supported-formats">Supported formats: MP3, WAV, M4A, FLAC (Max size: 500MB)</p>
+            </div>
+            
+            <div class="speaker-mapping" id="speakerMapping" style="display: none;">
+                <h3>Speaker Mapping</h3>
+                <p class="mapping-instruction">Please assign names/roles to the detected speakers:</p>
+                <div id="speakerInputs"></div>
+            </div>
+
+            <button class="start-analysis-btn" id="startAnalysisBtn" disabled>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                Start Analysis
+            </button>
+
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">Processing...</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="summary">Summary Report</button>
+                <button class="tab-btn" data-tab="transcript">Full Transcription</button>
+                <button class="tab-btn" data-tab="bias">Bias Statements</button>
+            </div>
+
+            <!-- Summary Tab -->
+            <div class="tab-content active" id="summaryTab">
+                <h2 class="report-title">Legal Summary Report</h2>
+                
+                <div class="summary-section">
+                    <h3 class="summary-heading">Case Overview</h3>
+                    <p class="summary-text" id="caseOverview"></p>
+                </div>
+
+                <div class="summary-section">
+                    <h3 class="summary-heading">Facts</h3>
+                    <p class="summary-text" id="factsText"></p>
+                </div>
+
+                <div class="summary-section">
+                    <h3 class="summary-heading">Issues</h3>
+                    <p class="summary-text" id="issuesText"></p>
+                </div>
+
+                <div class="summary-section">
+                    <h3 class="summary-heading">Decision</h3>
+                    <p class="summary-text" id="decisionText"></p>
+                </div>
+
+                <div class="summary-section">
+                    <h3 class="summary-heading">Key Arguments</h3>
+                    <ul class="arguments-list" id="keyArguments"></ul>
+                </div>
+            </div>
+
+            <!-- Transcript Tab -->
+            <div class="tab-content" id="transcriptTab">
+                <h2 class="report-title">Full Transcription</h2>
+                <div class="transcript-container" id="transcriptContent"></div>
+            </div>
+
+            <!-- Bias Tab -->
+            <div class="tab-content" id="biasTab">
+                <h2 class="report-title">Bias Detection Report</h2>
+                <div class="bias-summary" id="biasSummary"></div>
+                <div class="bias-details" id="biasDetails"></div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="download-btn" id="downloadReportBtn">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5m0 0l5-5m-5 5V3"/>
+                    </svg>
+                    Download Report
+                </button>
+                <button class="new-analysis-btn" id="newAnalysisBtn">New Analysis</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
